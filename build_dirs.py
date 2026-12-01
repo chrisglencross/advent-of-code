@@ -1,6 +1,6 @@
 import os
 
-year = "2025"
+year = "2026"
 dir = f"aoc{year}"
 if not os.path.exists(f"{dir}"):
     os.mkdir(f"{dir}")
