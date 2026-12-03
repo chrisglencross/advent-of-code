@@ -23,8 +23,8 @@ print(part1)
 part2 = 0
 for x, y in grid.find_cells("#"):
     # x, y are the left-most cell of the square (top-left most if no skew)
-    for d in range(1, min(width-x, width-y)):
-        for skew in range(0, width + 1):
+    for d in range(1, min(width-x, height-y)):
+        for skew in range(0, width):
             if grid.get((x + d, y - skew)) == '#' and grid.get((x + skew, y + d)) == '#' and grid.get((x + skew + d, y - skew + d)) == '#':
                 part2 += 1
 print(part2)
