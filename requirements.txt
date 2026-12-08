@@ -3,3 +3,4 @@ pyskiplist
 imageio
 numpy
 requests
+sympy
