@@ -23,6 +23,9 @@ class Grid:
         self.grid = grid
         self.directions = list(COMPASS_DIRECTIONS.values())
 
+    def clone(self):
+        return Grid(dict(self.grid))
+
     def items(self):
         return self.grid.items()
 

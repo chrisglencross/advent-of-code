@@ -35,7 +35,7 @@ class Direction:
 UDLR_DIRECTIONS = {}
 UDLR_DIRECTIONS["U"] = Direction(name="U", delta=(0, -1), left_name="L", right_name="R", reverse_name="D",
                                     directions=UDLR_DIRECTIONS)
-UDLR_DIRECTIONS["R"] = Direction(name="R", delta=(1, 0), left_name="U", right_name="D", reverse_name="R",
+UDLR_DIRECTIONS["R"] = Direction(name="R", delta=(1, 0), left_name="U", right_name="D", reverse_name="L",
                                     directions=UDLR_DIRECTIONS)
 UDLR_DIRECTIONS["D"] = Direction(name="D", delta=(0, 1), left_name="R", right_name="L", reverse_name="U",
                                     directions=UDLR_DIRECTIONS)
