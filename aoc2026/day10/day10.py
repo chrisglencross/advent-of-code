@@ -1,8 +1,6 @@
 #!/usr/bin/python3
 # Advent of code 2026 day 10
 # See https://adventofcode.com/2026/day/10
-import itertools
-from functools import lru_cache
 
 from aoc2026.modules import grid as g
 from aoc2026.modules import directions
