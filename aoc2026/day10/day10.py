@@ -45,8 +45,7 @@ def get_next_states(grid, robots):
 
 def get_next_states_broadcast_mode(grid, robots):
     result = []
-    for d in ['D', 'R', 'L', 'U']:
-        direction = directions.UDLR_DIRECTIONS[d]
+    for direction in directions.UDLR_DIRECTIONS.values():
         next_robots = list(robots)
         for i, robot in enumerate(robots):
             move_to = direction.move(robot)
@@ -60,11 +59,10 @@ def get_next_states_broadcast_mode(grid, robots):
     return result
 
 
-def solve(grid: g.Grid):
+def shortest_path_with_broadcast(grid: g.Grid):
 
     distances_to_safe_place = get_distances_to_safe_place(grid)
 
-    grid.print()
     initial_robots = tuple(grid.find_cells("@"))
     target_robots = tuple(grid.find_cells("S"))
 
@@ -107,8 +105,7 @@ print(total)
 # Part 2
 total = 1
 for grid in grids:
-    shortest_path = solve(grid)
-    print(shortest_path)
+    shortest_path = shortest_path_with_broadcast(grid)
     total *= shortest_path
 print(total)
 
