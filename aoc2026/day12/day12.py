@@ -24,7 +24,7 @@ def load():
     return recursive, mundane
 
 # Coordinates system:
-# ((a, b), (c, d), ...)
+# ((outer_x, outer_y), (inner_x, inner_y), ...)
 
 @lru_cache
 def shortest_distances_mundane(symbol):
@@ -32,15 +32,11 @@ def shortest_distances_mundane(symbol):
     width, height = grid.get_size()
     graph = grid.build_graph(node_factory=lambda coords: tuple([coords]))
 
-    result = {}
     edge_nodes = {c for c in graph.nodes if all(x == 0 for x, y in c) or all(y == 0 for x, y in c) or all(x == width-1 for x, y in c) or all(y == height-1 for x, y in c)}
-    for source in edge_nodes:
-        for target, length in nx.shortest_path_length(graph, source=source, target=None, weight="distance").items():
-            if source != target and target in edge_nodes:
-                result[(source, target)] = length
-
-    return result
-
+    return {(source, target): distance
+            for source in edge_nodes
+            for target, distance in nx.shortest_path_length(graph, source=source, target=None, weight="distance").items()
+            if source != target and target in edge_nodes}
 
 @lru_cache(maxsize=10000)
 def shortest_distances_recursive(symbol: str, expansions: int):
@@ -51,6 +47,8 @@ def shortest_distances_recursive(symbol: str, expansions: int):
     grid = recursive_rooms[symbol]
     graph = nx.Graph()
     width, height = grid.get_size()
+
+    # Set up connections within each sub-room
     for y in range(height):
         for x in range(width):
             nested_symbol = grid[(x, y)]
@@ -58,7 +56,7 @@ def shortest_distances_recursive(symbol: str, expansions: int):
             for (nested_coord1, nested_coord2), d in nested_distances.items():
                 graph.add_edge(((x, y), *nested_coord1), ((x, y), *nested_coord2), distance=d)
 
-    # Connect together adjacent tiles
+    # Connect together edge nodes from adjacent rooms
     for coord in list(graph.nodes):
         (x, y), *nested_coord = coord
         if all(n_x == 0 for n_x, n_y in nested_coord) and x > 0:
@@ -70,14 +68,11 @@ def shortest_distances_recursive(symbol: str, expansions: int):
         if all(n_y == height - 1 for n_x, n_y in nested_coord) and y < height - 1:
             graph.add_edge(coord, ((x, y + 1), *[(n_x, 0) for n_x, n_y in nested_coord]), distance=1)
 
-    result = {}
     edge_nodes = {c for c in graph.nodes if all(x == 0 for x, y in c) or all(y == 0 for x, y in c) or all(x == width-1 for x, y in c) or all(y == height-1 for x, y in c)}
-    for source in edge_nodes:
-        for target, length in nx.shortest_path_length(graph, source=source, target=None, weight="distance").items():
-            if source != target and target in edge_nodes:
-                result[(source, target)] = length
-
-    return result
+    return {(source, target): distance
+            for source in edge_nodes
+            for target, distance in nx.shortest_path_length(graph, source=source, target=None, weight="distance").items()
+            if source != target and target in edge_nodes}
 
 def shortest_distance_left_to_right(shortest_distances, width):
     return min(d for (n1, n2), d in shortest_distances.items() if all(x == 0 for x, y in n1) and all(x == width-1 for x, y in n2))
